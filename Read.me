@@ -1,0 +1,142 @@
+# CYSSSA CTF Write-Up – Madandola Al-Mubaraq Omobolaji (n0ts3cUr3d)
+
+## Overview
+
+This CTF tested a wide range of cybersecurity skills, including Cryptography, Steganography, Web Exploitation, OSINT (Socials), and Miscellaneous challenges.
+
+Despite a major setback, losing access to my PC mid-competition (Nepa at it). I adapted by switching to a mobile-based setup using Termux and browser developer tools. This allowed me to continue solving challenges effectively under constrained conditions.
+
+## Points Breakdown
+High Scoring Categories: Socials (OSINT), Cryptography, Steganography
+Additional Solves: Web Exploitation, Miscellaneous
+## Tools & Environment
+## Primary Tools
+
+* CyberChef
+    My go-to tool for decoding, encoding, and analyzing layered cryptographic and steganographic data.
+* Python
+    Used for writing custom scripts for decryption and solving logic-based challenges.
+* Kali
+    Using its tool for web expoitation (gobuster)
+
+## Mobile Setup (After PC Failure)
+
+* Termux
+    Used as a command-line environment for running scripts and executing tools.
+* Kiwi Browser (DevTools)
+    Enabled inspection of HTTP requests, headers, and application behavior directly on mobile.
+* cURL
+    Extensively used for:
+    * Crafting HTTP requests
+    * Manipulating cookies
+    * Interacting with APIs
+    * Testing JWT-based authentication flows
+
+## Challenge Categories & Methodology
+1. Cryptography & Steganography
+
+These categories contributed a significant portion of my points.
+
+## Techniques Used:
+
+ Layered encoding/decoding (Base64, Hex, XOR)
+ RSA attack concepts (e.g., common modulus)
+ LSB (Least Significant Bit) steganography
+ Whitespace-based data hiding
+ Esoteric language decoding
+
+## Notable Challenges:
+
+ Shared Modulus (200 pts)
+    Applied RSA common modulus attack concepts to recover the plaintext.
+ Lowest Significance (400 pts)
+    Likely involved LSB steganography, extracting hidden data from image/file structures.
+ Brain Fuck (200 pts)
+    Decoded programs written in the Brainfuck esoteric language to retrieve the flag.
+ Trailing (300 pts)
+    Analyzed trailing whitespace characters to uncover hidden encoded data.
+
+## Approach:
+
+1. Identify encoding or hiding technique
+2. Use CyberChef for iterative decoding
+3. Switch to Python when automation or logic was required
+
+## 2. Web Exploitation
+
+Due to lack of access to full desktop tools (e.g., Burp Suite), I relied on manual HTTP manipulation.
+
+## Techniques Used:
+ JWT manipulation
+ Cookie tampering
+ Parameter fuzzing
+ IDOR (Insecure Direct Object Reference)
+ Path traversal
+ Request replay using cURL
+
+## Notable Challenges:
+
+ AuthLab (150 pts)
+    Focused on JWT manipulation to bypass authentication or escalate privileges.
+ PayStub Viewer (50 pts)
+    Explored IDOR and possible path traversal to access unauthorized resources.
+ LibreWiki (50 pts)
+    Investigated for information disclosure and potential injection points.
+
+## Workflow:
+ Inspect requests using DevTools (Kiwi Browser)
+ Recreate and modify requests using  Analyze responses for unintended behavior
+
+Key Insight: Deep understanding of HTTP can replace heavy tools when necessary.
+
+## 3. Miscellaneous & Socials (OSINT)
+
+These challenges required creativity, observation, and adaptability.
+
+## Notable Challenges:
+
+ TinTok 2 (300 pts)
+ GreetSmith (300 pts)
+    Required logic analysis and creative problem-solving, supported by Python scripts.
+ Discoveries (100 pts)
+ Evidence Locker (25 pts)
+    Focused on digital forensics and uncovering hidden clues in provided materials.
+
+## Approach:
+ Careful observation of provided data
+ Correlation of small details
+ Iterative testing of hypotheses
+
+ ## Some Selected Flags Captured
+ During the competition, several challenges were successfully solved across different categories. Below are a few notable flags:
+
+* flag{wh1t3sp4c3_b1ts_4t_3nd_0f_l1n3}
+    (Steganography)
+* flag{n0n3_1s_th3_w0rst_4lg0r1thm}
+    (Cryptography)
+* flag{r0b0t5_w3r3_th3_f1r5t_th1ng_y0u_5h0uld_ch3ck}
+    (Web)
+* flag{1d0r_1s_4_b0r1ng_bug_w1th_3xp3n51v3_c0n53qu3nc35}
+    (Web / IDOR vulnerability exploitation)
+
+## 4. Areas for Improvement
+
+During the CTF, I was unable to solve much challenges in:
+
+ Reverse Engineering
+ Binary Exploitation (Pwn)
+These categories exposed gaps in my current skillset, particularly in:
+ Binary analysis
+ Assembly-level understanding
+ Exploit development
+
+I plan to focus on improving in these areas by practicing more challenges and studying fundamental concepts.
+
+## Conclusion
+This CTF was a valuable learning experience that strengthened my skills in:
+ Cryptography
+ Steganography
+ Web Exploitation
+ Problem-solving under constraints
+
+It also reinforced the importance of persistence and adaptability when facing technical challenges.
